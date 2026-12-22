@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>233 Steganography Tool — Cybersecurity</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="52" height="52"><rect x="4" y="4" width="56" height="56" rx="10" fill="#0b2e2a"/><rect x="12" y="12" width="10" height="10" fill="#2dd4bf"/><rect x="26" y="12" width="10" height="10" fill="#134e4a"/><rect x="40" y="12" width="10" height="10" fill="#5eead4"/><rect x="12" y="26" width="10" height="10" fill="#134e4a"/><rect x="26" y="26" width="10" height="10" fill="#f59e0b"/><rect x="40" y="26" width="10" height="10" fill="#134e4a"/><rect x="12" y="40" width="10" height="10" fill="#5eead4"/><rect x="26" y="40" width="10" height="10" fill="#134e4a"/><rect x="40" y="40" width="10" height="10" fill="#2dd4bf"/></svg>
+  </div>
+  <div>
+    <p class="kicker">Project 233 · Cybersecurity</p>
+    <h1>Steganography Tool</h1>
+    <p class="sub">Hide a text message inside the least significant bits of an image — then pull it back out. Everything runs locally in your browser.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1. Choose a cover image</h2>
+    <div class="row">
+      <button id="btnSample" type="button">Generate sample image</button>
+      <label class="fileBtn">Upload your own image
+        <input id="fileInput" type="file" accept="image/*" hidden>
+      </label>
+    </div>
+    <div class="canvasWrap"><canvas id="canvas" width="320" height="240"></canvas></div>
+    <p id="imgInfo" class="info">No image yet. Generate a sample or upload one.</p>
+    <p class="note">Capacity: <strong id="capacity">0</strong> bytes of text (3 bits per pixel, minus a 4-byte length header). Use PNG for the encoded output — saving as JPEG destroys the hidden bits.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. Hide a message</h2>
+    <label for="msgInput">Secret message</label>
+    <textarea id="msgInput" rows="4" placeholder="Type the message to hide...">Meet at the old bridge at dawn.</textarea>
+    <p class="info"><span id="msgBytes">0</span> bytes (UTF-8) · <span id="msgFit">no image loaded</span></p>
+    <div class="row">
+      <button id="btnEncode" type="button" class="primary">Encode into image</button>
+      <button id="btnDownload" type="button" disabled>Download encoded PNG</button>
+    </div>
+    <p id="encodeStatus" class="status" role="status"></p>
+  </section>
+
+  <section class="card">
+    <h2>3. Reveal a message</h2>
+    <p class="note">Decodes whatever image is currently on the canvas. To test a downloaded file, upload it in step 1 first, then decode.</p>
+    <button id="btnDecode" type="button" class="primary">Decode from current image</button>
+    <p id="decodeStatus" class="status" role="status"></p>
+    <label for="msgOutput">Recovered message</label>
+    <textarea id="msgOutput" rows="4" readonly placeholder="Nothing decoded yet."></textarea>
+  </section>
+
+  <section class="card how">
+    <h2>How LSB steganography works</h2>
+    <ol>
+      <li>Each pixel has red, green and blue values from 0–255. Changing the last bit shifts a colour by at most 1 — invisible to the eye.</li>
+      <li>The message is converted to UTF-8 bytes. A 4-byte header storing the message length is written first, then the message bits, most-significant-bit first, into the R, G, B least significant bits in order.</li>
+      <li>Decoding reads the header, then reads exactly that many bytes back.</li>
+      <li>This is hiding, not encryption: anyone who knows the method can extract the text. For real secrecy, encrypt first, then hide.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body>
+</html>

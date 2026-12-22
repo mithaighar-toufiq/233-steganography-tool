@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#071a17;color:#e6f4f1;line-height:1.55}
+.top{display:flex;gap:16px;align-items:center;padding:28px 20px 10px;max-width:880px;margin:0 auto}
+.logo{flex:0 0 auto}
+.kicker{margin:0;color:#2dd4bf;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+h1{margin:2px 0 6px;font-size:2rem}
+.sub{margin:0;color:#a7c9c2;max-width:640px}
+main{max-width:880px;margin:0 auto;padding:16px 20px 30px;display:grid;gap:18px}
+.card{background:#0b2e2a;border:1px solid #155e54;border-radius:14px;padding:20px}
+.card h2{margin:0 0 14px;font-size:1.15rem;color:#5eead4}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+button,.fileBtn{background:#134e4a;color:#e6f4f1;border:1px solid #2dd4bf;border-radius:9px;padding:10px 16px;font-size:.95rem;cursor:pointer;display:inline-block}
+button:hover,.fileBtn:hover{background:#155e54}
+button.primary{background:#0d9488;border-color:#5eead4;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+.canvasWrap{background:#04110f;border:1px dashed #155e54;border-radius:10px;padding:12px;text-align:center;overflow:auto}
+canvas{max-width:100%;height:auto;border-radius:6px;image-rendering:auto}
+label{display:block;margin-bottom:6px;font-weight:600}
+textarea{width:100%;background:#04110f;color:#e6f4f1;border:1px solid #155e54;border-radius:9px;padding:10px;font:inherit;resize:vertical}
+textarea:focus{outline:2px solid #2dd4bf}
+.info{color:#a7c9c2;font-size:.92rem}
+.note{color:#a7c9c2;font-size:.92rem}
+.status{min-height:1.4em;font-weight:600}
+.status.ok{color:#5eead4}
+.status.err{color:#fca5a5}
+.how ol{margin:0;padding-left:20px;color:#cde8e2}
+.how li{margin-bottom:8px}
+footer{text-align:center;padding:22px;color:#7fb3a9;font-weight:700;letter-spacing:.04em}
+@media(max-width:560px){h1{font-size:1.5rem}.top{flex-direction:column;align-items:flex-start}}
